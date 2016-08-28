@@ -48,14 +48,31 @@ Every time somebody unlocks Ethereum account Cthulhu kills kittens, dozens of th
 
 This method is deprecated, and will return error, asking you to rely `Login()` instead (if kittens weren't enough for you!)
 
-### CompleteTransaction(hash, password string)
+### Transaction handling
 
-### StartNode(datadir string)
+Every time transaction is sent to geth node (via `SendTransaction`) it is intercepted and queued (more on queues will be added to this doc once we implement our twisted logic in https://github.com/status-im/go-ethereum/issues/15).
 
-### addPeer(url string)
+Anyway, in order to complete transaction
 
-### addWhisperFilter(filterJson string)
+```go
+CompleteTransaction(hash, password string)
+```
 
-### removeWhisperFilter(id int)
+needs to be called. Transaction is signed with password, and if this signing works transaction is executed (sent to execution pool).
 
-### cleanWhisperFilters()
+### Node Management
+
+```go
+StartNode(datadir string) // starts node with a given data directory
+addPeer(url string) // adds peer geth will listen to
+```
+
+### Whisper
+
+To manage observers:
+
+```go
+addWhisperFilter(filterJson string)
+removeWhisperFilter(id int)
+cleanWhisperFilters()
+```
