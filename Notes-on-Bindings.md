@@ -42,9 +42,9 @@ Internally:
 func selectAccount(address, password string) error
 ```
 
-### UnlockAccount(address, password string, seconds int)
+### How to Unlock Account? 
 
-Every time somebody unlocks Ethereum account Cthulhu kills kittens, dozens of them. So, don't use this method.
+Every time somebody unlocks Ethereum account Cthulhu kills kittens (🐱 😸 ), dozens of them. So, don't use this method.
 
 This method is deprecated, and will return error, asking you to rely `Login()` instead (if kittens weren't enough for you!)
 
