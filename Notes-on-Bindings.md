@@ -50,7 +50,7 @@ This method is deprecated, and will return error, asking you to rely `Login()` i
 
 ### Transaction handling
 
-Every time transaction is sent to geth node (via `SendTransaction`) it is intercepted and queued (more on queues will be added to this doc once we implement our twisted logic in https://github.com/status-im/go-ethereum/issues/15).
+Every time transaction is sent to geth node (via `SendTransaction`) it is intercepted and queued (more on queues will be added to this doc once we implement our twisted logic in https://github.com/status-im/status-go/issues/26).
 
 Anyway, in order to complete transaction
 
