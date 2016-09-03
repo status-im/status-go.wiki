@@ -26,4 +26,8 @@ The communication code is saved in `library.c`. Our *patched* version of xgo, al
 #endif
 ```
 
-## Notes
+### Building for iOS
+
+Use either `make statusgo-ios` or `make statusgo-ios-simulator` (the later will build iOS library that includes simulator SDK). Again, iOS specific code in `library.c` should be guarded by `#ifdef IOS_DEPLOYMENT` pragma.
+
+We build for version 9.3 of the SDKs. Once build process is done, you will find artifact in `build/bin` folder.
