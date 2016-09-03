@@ -7,4 +7,8 @@
 
 ## Targets
 
+### Building with cgo (for development and tests)
+
+Use `make` or `make test` (to run tests). With make executable is stored as `build/bin/statusgo`. This executable runs, but does nothing impressive - just prints out build version.
+
 ## Notes
