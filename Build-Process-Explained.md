@@ -11,4 +11,19 @@
 
 Use `make` or `make test` (to run tests). With make executable is stored as `build/bin/statusgo`. This executable runs, but does nothing impressive - just prints out build version.
 
+### Building for Android
+
+Use `make statusgo-android`. In order for binding to communicate up, we rely on [JNI](https://en.wikipedia.org/wiki/Java_Native_Interface). Actually, as it is almost always with Golang, we bindings use native code in C, which is then communicates via JNI with Android app.
+
+The communication code is saved in `library.c`. Our *patched* version of xgo, allows us to distinguish between platforms using simple headers:
+
+```c
+#ifdef IOS_DEPLOYMENT
+/* iOS related code */
+#else
+/* Android related code */
+#include <jni.h>
+#endif
+```
+
 ## Notes
