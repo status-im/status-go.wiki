@@ -1,6 +1,6 @@
 # Status Bindings Notes
 
-### Main Account creation
+### 1. Main Account creation
 
 **Exported method:** 
 
@@ -24,12 +24,20 @@ func createAccount(password string) (address, pubKey, mnemonic string, err error
 {
   "Address": "0xdeadbeef..",
   "PubKey": "0xdeadbeef..",
-  "Mnemonic": "stupid lazy fox jumped crazy..",
-  "Error": "nothing here, keep passing by"
+  "Mnemonic": "stupid lazy fox jump crazy..",
+  "Error": ""
 }
 ```
 
-### Sub-account creation
+### 2. Sub-account creation
+
+**Exported method:**
+
+```go
+func CreateChildAccount(parentAddress, password *C.char) *C.char
+```
+
+Internally relies on:
 
 ```go
 // createChildAccount creates sub-account for an account identified by parent address.
@@ -37,6 +45,16 @@ func createAccount(password string) (address, pubKey, mnemonic string, err error
 // Otherwise (when parentAddress != ""), child is derived directly from parent.
 func createChildAccount(parentAddress, password string) (address, pubKey string, err error)
 ```
+
+**Sample Response:**
+```json
+{
+  "Address": "0xdeadbeef..",
+  "PubKey": "0xdeadbeef..",
+  "Error": ""
+}
+```
+
 
 ### Recover account details
 
