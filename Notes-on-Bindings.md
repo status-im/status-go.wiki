@@ -2,12 +2,31 @@
 
 ### Main Account creation
 
+**Exported method:** 
+
+```go
+func CreateAccount(password *C.char) *C.char
+```
+
+Internally relies on:
+
 ```go
 // createAccount creates an internal geth account
 // BIP44-compatible keys are generated: CKD#1 is stored as account key, CKD#2 stored as sub-account root
 // Public key of CKD#1 is returned, with CKD#2 securely encoded into account key file (to be used for
 // sub-account derivations)
 func createAccount(password string) (address, pubKey, mnemonic string, err error)
+```
+
+**Sample response:**
+
+```json
+{
+  "Address": "0xdeadbeef..",
+  "PubKey": "0xdeadbeef..",
+  "Mnemonic": "stupid lazy fox jumped crazy..",
+  "Error": "nothing here, keep passing by"
+}
 ```
 
 ### Sub-account creation
