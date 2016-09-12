@@ -155,23 +155,49 @@ where `id` is transaction id, and `password` is user's password we will attempt 
 
 ### 7. Node Management
 
+To start node with a given directory:
 ```go
 func StartNode(datadir *C.char) *C.char // starts node with a given data directory
+```
+
+To add peer node:
+
+```go
 func AddPeer(url *C.char) *C.char // adds peer, which main node will listen to
 ```
 
 ### 8. Jail
 
-Requests from native application do **NOT** go directly to running node. Instead, they are forwarded via [Otto](https://github.com/robertkrimen/otto) jailed VMs i.e. you use `Call()` binding which internally executes JavaScript code within jailed JS environment.
+Requests from native application do **NOT** go directly to running node. Instead, they are forwarded via [Otto](https://github.com/robertkrimen/otto) VMs i.e. you use `Call()` binding which internally executes JavaScript code within jailed JS environment.
 
-That jailed environment is initialized with JS code in `jail/web3.go`, and is augmented with the code coming via `Parse()` method (thus allowing native apps specify their custom methods/commands).
+That jailed environment is initialized with JS code from `jail/web3.go`, and is augmented with the code coming via `Parse()` method (thus allowing native apps specify their custom methods/commands).
+
+Everything MUST start with `InitJail()`:
+
+```go
+func InitJail(js *C.char)
+```
+which accepts custom JS, to setup custom JS environment. If you haven't initialized jailed environment with `InitJail()` calls to other exported methods will **fail**.
+
+Now, once jailed environment is prepared, it is time to start/setup VM:
+
+```go
+func Parse(chatId *C.char, js *C.char) *C.char
+```
+You need to specify `chatId` and custom JS. That `chatId` will uniquely identify crated VM. Then, to execute some JS code on that uniquely identified VM:
+
+```go
+func Call(chatId *C.char, path *C.char, params *C.char) *C.char
+```
+
+The `path` identifies command to run e.g. `["commands", "send"]` and `params` is just command arguments (passed as object i.e. `{}`).
 
 ### 9. Whisper
 
 To manage observers:
 
 ```go
-addWhisperFilter(filterJson string)
-removeWhisperFilter(id int)
-cleanWhisperFilters()
+AddWhisperFilter(filterJson *C.char)
+RemoveWhisperFilter(id int)
+CleanWhisperFilters()
 ```
