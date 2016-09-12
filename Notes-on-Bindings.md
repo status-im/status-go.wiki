@@ -84,7 +84,6 @@ func recoverAccount(password, mnemonic string) (address, pubKey string, err erro
 }
 ```
 
-
 ### 4. Login (select active/current account)
 
 **Exported Method**: 
@@ -120,7 +119,7 @@ func Logout() *C.char
 **Sample Response:**
 ```json
 {
-  "Error": "some issue occurred, login failed.."
+  "Error": ""
 }
 ```
 
@@ -140,26 +139,34 @@ This method is deprecated, and will return error, asking you to rely on `Login()
 
 ### 6. Sending Transactions
 
-Every time transaction is sent to geth node (via `SendTransaction`, which passes through `jail` package's `Send` method) it is intercepted and queued.
+Every time transaction is sent to geth node (via `SendTransaction`, which passes through `jail` package's `Send` method) it is intercepted and queued. Call is **NOT** returned immediately and hangs on until either of two things happen:
+  - `CompleteTransaction()` received (see below)
+  - request times out
 
- (more on queues will be added to this doc once we implement our twisted logic in https://github.com/status-im/status-go/issues/26).
+When request is queued, native application will receive a signal (with transaction `id` to be used to complete pending/queued transaction).
 
-Anyway, in order to complete transaction
-
-```go
-CompleteTransaction(hash, password string)
-```
-
-needs to be called. Transaction is signed with password, and if this signing works transaction is executed (sent to execution pool).
-
-### Node Management
+In order to complete transaction, use the following exported method:
 
 ```go
-StartNode(datadir string) // starts node with a given data directory
-addPeer(url string) // adds peer geth will listen to
+func CompleteTransaction(id, password *C.char) *C.char
 ```
 
-### Whisper
+where `id` is transaction id, and `password` is user's password we will attempt to sign transaction with (if this succeeds, then transaction will be sent to blockchain).
+
+### 7. Node Management
+
+```go
+func StartNode(datadir *C.char) *C.char // starts node with a given data directory
+func AddPeer(url *C.char) *C.char // adds peer, which main node will listen to
+```
+
+### 8. Jail
+
+Requests from native application do **NOT** go directly to running node. Instead, they are forwarded via [Otto](https://github.com/robertkrimen/otto) jailed VMs i.e. you use `Call()` binding which internally executes JavaScript code within jailed JS environment.
+
+That jailed environment is initialized with JS code in `jail/web3.go`, and is augmented with the code coming via `Parse()` method (thus allowing native apps specify their custom methods/commands).
+
+### 9. Whisper
 
 To manage observers:
 
