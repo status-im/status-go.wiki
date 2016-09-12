@@ -85,9 +85,9 @@ func recoverAccount(password, mnemonic string) (address, pubKey string, err erro
 ```
 
 
-### Login (select active/current account)
+### 4. Login (select active/current account)
 
-Binding: 
+**Exported Method**: 
 ```go
 func Login(address, password *C.char) *C.char
 ```
@@ -100,15 +100,49 @@ Internally:
 func selectAccount(address, password string) error
 ```
 
-### How to Unlock Account? 
+**Sample Response:**
+```json
+{
+  "Error": "some issue occurred, login failed.."
+}
+```
+
+### 5. Logout
+
+When called system makes sure that Whisper identity (injected on `Login()`) is wiped out.
+
+**Exported method:**
+
+```go
+func Logout() *C.char
+```
+
+**Sample Response:**
+```json
+{
+  "Error": "some issue occurred, login failed.."
+}
+```
+
+
+### 666. How to Unlock Account? 
 
 Every time somebody unlocks Ethereum account Cthulhu kills kittens (🐱 😸 ), dozens of them. So, don't use this method.
 
-This method is deprecated, and will return error, asking you to rely `Login()` instead (if kittens weren't enough for you!)
+This method is deprecated, and will return error, asking you to rely on `Login()` instead (if kittens weren't enough for you!)
 
-### Transaction handling
+**Output:**
+```json
+{
+  "Error": "no need to unlock accounts, login instead"
+}
+```
 
-Every time transaction is sent to geth node (via `SendTransaction`) it is intercepted and queued (more on queues will be added to this doc once we implement our twisted logic in https://github.com/status-im/status-go/issues/26).
+### 6. Sending Transactions
+
+Every time transaction is sent to geth node (via `SendTransaction`, which passes through `jail` package's `Send` method) it is intercepted and queued.
+
+ (more on queues will be added to this doc once we implement our twisted logic in https://github.com/status-im/status-go/issues/26).
 
 Anyway, in order to complete transaction
 
