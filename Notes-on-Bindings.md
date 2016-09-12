@@ -56,13 +56,34 @@ func createChildAccount(parentAddress, password string) (address, pubKey string,
 ```
 
 
-### Recover account details
+### 3. Recover account details
+
+**Exported Method:**
+
+```go
+func RecoverAccount(password, mnemonic *C.char) *C.char
+```
+
+Internally relies on:
 
 ```go
 // recoverAccount re-creates master key using given details.
 // Once master key is re-generated, it is inserted into keystore (if not already there).
 func recoverAccount(password, mnemonic string) (address, pubKey string, err error)
 ```
+
+**Sample Response:**
+(same as on main account creation)
+
+```json
+{
+  "Address": "0xdeadbeef..",
+  "PubKey": "0xdeadbeef..",
+  "Mnemonic": "stupid lazy fox jump crazy..",
+  "Error": ""
+}
+```
+
 
 ### Login (select active/current account)
 
