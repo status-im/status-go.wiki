@@ -35,4 +35,4 @@ We build for version 9.3 of the SDKs. Once build process is done, see the `build
 # Notes
 
 - The xgo relies on Docker images. So, for building process to work correctly, you need to have configured Docker environment present.
-- For cgo compilation, we target Golang ver 1.5.*
+- For cgo compilation, we target Golang ver 1.7.*
