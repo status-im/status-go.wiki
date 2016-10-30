@@ -162,7 +162,7 @@ func DiscardTransaction(id *C.char) *C.char
 
 Note that in order to discard a transaction, only `id` is required (no need to supply password, or anything). Whenever transaction is discarded, `SendTransaction()` unblocks (and triggers `transaction.failed` signal to application, with error code 4). Additionally, `DiscardTransaction()` response is JSON having the following data:
 
-```json
+```js
 {
   id: "transaction id passed to DiscardTransaction()",
   error: "error message, if any"
@@ -172,11 +172,11 @@ Note that in order to discard a transaction, only `id` is required (no need to s
 🌟 Please note that whenever `SendTransaction` is unblocked, bindings in addition to returning from the call, also signal react app. Here is the list of error codes:
 
 ```go
-	SendTransactionNoErrorCode        = "0"
-	SendTransactionDefaultErrorCode   = "1"
-	SendTransactionPasswordErrorCode  = "2"
-	SendTransactionTimeoutErrorCode   = "3"
-	SendTransactionDiscardedErrorCode = "4"
+	SendTransactionNoErrorCode        = "0" // no error, tx executed ok
+	SendTransactionDefaultErrorCode   = "1" // some error
+	SendTransactionPasswordErrorCode  = "2" // wrong password
+	SendTransactionTimeoutErrorCode   = "3" // request times out
+	SendTransactionDiscardedErrorCode = "4" // tx discarded manually
 ```
 
 ### 7. Node Management
