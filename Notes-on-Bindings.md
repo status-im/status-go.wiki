@@ -160,7 +160,9 @@ If user wants to cancel transaction (instead of providing password and completin
 func DiscardTransaction(id *C.char) *C.char
 ```
 
-Note that in order to discard a transaction, only `id` is required (no need to supply password, or anything). Whenever transaction is discarded, `SendTransaction()` unblocks (and triggers `transaction.failed` signal to application, with error code 4). Additionally, `DiscardTransaction()` response is JSON having the following data:
+Note that in order to discard a transaction, only `id` is required (no need to supply password). Whenever transaction is discarded, `SendTransaction()` unblocks (and triggers `transaction.failed` signal to application, with error code 4). 
+
+When `DiscardTransaction()` returns, its response is JSON having the following data:
 
 ```js
 {
@@ -169,7 +171,7 @@ Note that in order to discard a transaction, only `id` is required (no need to s
 }
 ```
 
-🌟 Please note that whenever `SendTransaction` is unblocked, bindings in addition to returning from the call, also signal react app. Here is the list of error codes:
+🌟 Below are possible error codes that binding can signal back to react-native app:
 
 ```go
 	SendTransactionNoErrorCode        = "0" // no error, tx executed ok
