@@ -139,9 +139,10 @@ This method is deprecated, and will return error, asking you to rely on `Login()
 
 ### 6. Sending Transactions
 
-Every time transaction is sent to geth node (via `SendTransaction`, which passes through `jail` package's `Send` method) it is intercepted and queued. Call is **NOT** returned immediately and hangs on until either of two things happen:
+Every time transaction is sent to geth node (via `SendTransaction`, which passes through `jail` package's `Send` method) it is intercepted and queued. Call is **NOT** returned immediately and hangs on until either of below happens:
   - `CompleteTransaction()` received (see below)
-  - request times out
+  - `DiscardTransaction()` received (see below)
+  - request times out (normally, after 300 seconds)
 
 When request is queued, native application will receive a signal (with transaction `id` to be used to complete pending/queued transaction).
 
@@ -152,6 +153,31 @@ func CompleteTransaction(id, password *C.char) *C.char
 ```
 
 where `id` is transaction id, and `password` is user's password we will attempt to sign transaction with (if this succeeds, then transaction will be sent to blockchain).
+
+If user wants to cancel transaction (instead of providing password and completing), then the following method should be used:
+
+```go
+func DiscardTransaction(id *C.char) *C.char
+```
+
+Note that in order to discard a transaction, only `id` is required (no need to supply password, or anything). Whenever transaction is discarded, `SendTransaction()` unblocks (and triggers `transaction.failed` signal to application, with error code 4). Additionally, `DiscardTransaction()` response is JSON having the following data:
+
+```json
+{
+  id: "transaction id passed to DiscardTransaction()",
+  error: "error message, if any"
+}
+```
+
+🌟 Please note that whenever `SendTransaction` is unblocked, bindings in addition to returning from the call, also signal react app. Here is the list of error codes:
+
+```go
+	SendTransactionNoErrorCode        = "0"
+	SendTransactionDefaultErrorCode   = "1"
+	SendTransactionPasswordErrorCode  = "2"
+	SendTransactionTimeoutErrorCode   = "3"
+	SendTransactionDiscardedErrorCode = "4"
+```
 
 ### 7. Node Management
 
