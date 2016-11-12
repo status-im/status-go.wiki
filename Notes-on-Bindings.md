@@ -181,6 +181,51 @@ When `DiscardTransaction()` returns, its response is JSON having the following d
 	SendTransactionDiscardedErrorCode = "4" // tx discarded manually
 ```
 
+#### 6.1 Discarding and Completing multiple transactions
+
+In addition to discarding and completing transactions one by one, you can act on multiple items:
+- `DiscardTransactions('["tx-id1", "tx-id2", .., "tx-idN"]')` allows you to discard multiple items, and response looks sth like this (note that redundant usage of id both as key in `results` and attribute is intentional, as it allows to quickly navigate the results + the very same struct is used to return on a single discard, where knowing the `id` might be necessary):
+```json
+{
+  "results":{
+    "invalid-tx-id":{
+      "id":"invalid-tx-id",
+      "error":"transaction hash not found"
+    }
+  }
+}
+```
+- `CompleteTransactions('["tx-id1", "tx-id2", .., "tx-idN"]', 'password')`, and response contains result for each transaction (since it is important to know the status of each request):
+
+```json
+{
+  "results":{
+    "300d79e3-71c2-4000-a954-21c9f1762e26":{
+      "id":"300d79e3-71c2-4000-a954-21c9f1762e26",
+      "hash":"0x17e4e80f7b19f168fe123f475884161c22e37180b342efe9044c1ef27850a78f",
+      "error":""
+    },
+    "679fa40b-34ab-495e-bb4d-177ebcf2ea22":{
+      "id":"679fa40b-34ab-495e-bb4d-177ebcf2ea22",
+      "hash":"0xe7bd3619e7e6fbcc7ee4fb4f4e2be9ecde662641911bbc4326afba78f9155a0c",
+      "error":""
+    },
+    "6b079a73-2515-4ead-a5e9-2eeb536b55b3":{
+      "id":"6b079a73-2515-4ead-a5e9-2eeb536b55b3",
+      "hash":"0x2763cae97579319b87529e981ad6821bd83a8fa8abd27d0c89cdcde02ef4abcf",
+      "error":""
+    },
+    "invalid-tx-id":{
+      "id":"invalid-tx-id",
+      "hash":"0x0000000000000000000000000000000000000000000000000000000000000000",
+      "error":"transaction hash not found"
+    }
+  }
+}
+```
+
+⭐️ It is important to note that response of multi-entity actions will be returned when **all** of the items are processed (success, failure or timeout for each item). Of course, bindings will send async signals as transactions are being processed (so that app can react on each tx individually, w/o waiting for all of them to be done with).
+
 ### 7. Node Management
 
 To start node with a given directory:
