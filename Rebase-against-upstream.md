@@ -3,7 +3,8 @@
 - we depend on `go-ethereum` project, which is under heavy development
 - we have our own fork of the `go-ethereum` repo: https://github.com/status-im/go-ethereum/commits/status/1.5.8 (1.5.8 branch)
 - from time to time we need to pull code from the upstream (which is `go-ethereum` for our fork)
-- in addition to pulling changes from upstream, we need to apply our custom commits (which we have for some custom functionality we need on top of the stock `go-ethereum` project)
+- in addition to pulling changes from upstream, we need to apply our custom commits (which we have for some custom functionality we need on top of the stock `go-ethereum` project):
+![image](https://cloud.githubusercontent.com/assets/188194/23165192/f1f7ccae-f84b-11e6-9e36-201984db8b64.png)
 
 # Rebase workflow
 
