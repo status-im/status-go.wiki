@@ -5,7 +5,7 @@
 - from time to time we need to pull code from the upstream (which is `go-ethereum` for our fork)
 - in addition to pulling changes from upstream, we need to apply our custom commits (which we have for some custom functionality we need on top of the stock `go-ethereum` project)
 
-# General rebase workflow
+# Rebase workflow
 
 We start out of stable branch (assuming that `a07539fb` points to the starting point in upstream `go-ethereum` we want to base on):
 
