@@ -228,9 +228,36 @@ In addition to discarding and completing transactions one by one, you can act on
 
 ### 7. Node Management
 
-To start node with a given directory:
+To generate default configuration object (in JSON format):
+
 ```go
-func StartNode(datadir *C.char) *C.char // starts node with a given data directory
+func GenerateConfig(datadir *C.char, networkId C.int) *C.char
+```
+Note: `GenerateConfig()` requires data directory and network id to be present, because for special networks (like testnet) default network parameters (genesis, for instance) are loaded.
+
+To start a node with a given configuration:
+```go
+func StartNode(configJSON *C.char) *C.char // starts node with a given data directory
+```
+
+To stop/resume the running node:
+
+```go
+func StopNode() *C.char 
+func ResumeNode() *C.char
+```
+
+One can stop/resume just node's HTTP RPC server:
+
+```go
+func StopNodeRPCServer() *C.char
+func StartNodeRPCServer() *C.char
+```
+
+From time to time it might be necessary to wipe out the chain data, and re-sync, for that:
+
+```go
+func ResetChainData() *C.char
 ```
 
 To add peer node:
@@ -267,10 +294,4 @@ The `path` identifies command to run e.g. `["commands", "send"]` and `params` is
 
 ### 9. Whisper
 
-To manage observers:
-
-```go
-AddWhisperFilter(filterJson *C.char)
-RemoveWhisperFilter(id int)
-CleanWhisperFilters()
-```
+This section will be updated once we migrate to Whisper ver.5 + Enable Push Notifications and Inboxing
