@@ -19,7 +19,7 @@ The crux here is how to allow `DeviceB` to trigger notifications on `DeviceA`, a
   - once done, you need to send a broadcast message encrypting it with `Chat SymKey`
   - some node over there, will be able to decrypt your broadcast (the only one that has SymKey)
   - once decrypted, wnode will go over list of device ids (that were previously registered with given Chat SymKey) and send  notifications requests to FCM on behalf of them to them (only 1 request for one-on-one chats, `n-1` requests for group of `n` chats - that's we do not notify ourselves)
-- So, messages are never exposed, and they are routed in parallel. Notifications are also encrypted (by Chat SymKey), so are not exposed to eavesdropper. So, we are not compromising darkness. What gets exposed? Well, by registering device id's with a given chat session we expose it to `wnode`.
+- So, messages are never exposed, and they are routed in parallel. Notifications are also encrypted (by Chat SymKey), so are not exposed to eavesdropper. This means we are not compromising on darkness. What gets exposed, however? Well, by registering device id's with a given chat session we expose it to `wnode`.
 
 
 # Discovery
