@@ -34,7 +34,7 @@ if (!web3.shh.hasSymKey(keyname)) {
     web3.shh.addSymKey(keyname, web3.fromAscii(keypass));
 }
 ```
-It is important to understand that this key is publicly known (we will use different password on our cluster, you may use your own password, see `statusd wnode --password` option)
+It is important to understand that this key is publicly known (we will use different password on our cluster, you may use your own password, see `statusd wnode --password` option). So, encryption here doesn't provide privacy - instead, it allows Notification Service capable nodes to filter requests to them (as they will be able to decrypt those messages).
 
 # Discovery and obtaining Subscription Key
 
