@@ -8,7 +8,7 @@ It is crucial to understand what is **Whisper Notification Service** is designed
 
 ## High-Level Overview of the process
 
-[![image](https://cloud.githubusercontent.com/assets/188194/24991110/39e8a194-2021-11e7-9438-9b01a873f196.png)](https://cloud.githubusercontent.com/assets/188194/24991110/39e8a194-2021-11e7-9438-9b01a873f196.png)
+[![image](https://cloud.githubusercontent.com/assets/188194/24991150/72bb9f44-2021-11e7-80c0-39699e8aeaae.png)](https://cloud.githubusercontent.com/assets/188194/24991150/72bb9f44-2021-11e7-80c0-39699e8aeaae.png)
 
 
 The crux here is how to allow `DeviceB` to trigger notifications on `DeviceA`, all this w/o knowing much of which wnode is used, or details of `DeviceA`. And `Chat SymKey` solves this issue elegantly (the beauty is that it works for both one-on-one and group chats, all you need to ensure is share `ChatID` and `Chat SymKey` so that newcomers can add their devices to subscribers list).
