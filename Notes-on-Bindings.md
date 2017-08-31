@@ -306,7 +306,7 @@ Collected data is not returned directly, but instead it is saved into a file in 
 
 To collect CPU profiling data:
 ```go
-func StartCPUProfile(dirPath *C.char) *C.char
+func StartCPUProfile(dataDir *C.char) *C.char
 ```
 
 and to stop it:
@@ -328,7 +328,7 @@ func StopCPUProfile() error
 
 To collect memory profiling data:
 ```go
-func WriteHeapProfile(dirPath *C.char) *C.char
+func WriteHeapProfile(dataDir *C.char) *C.char
 ```
 
 Internally relies on:
