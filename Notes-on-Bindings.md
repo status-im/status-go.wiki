@@ -295,3 +295,44 @@ The `path` identifies command to run e.g. `["commands", "send"]` and `params` is
 ### 9. Whisper
 
 This section will be updated once we migrate to Whisper ver.5 + Enable Push Notifications and Inboxing
+
+### 10. Profiling
+
+A few bindings that can be used to collect some CPU and memory reports.
+
+Collected data is not returned directly, but instead it is saved into a file in the directory passed in the first argument.
+
+**Exported Methods:**
+
+To collect CPU profiling data:
+```go
+func StartCPUProfile(dirPath *C.char) *C.char
+```
+
+and to stop it:
+```go
+func StopCPUProfiling() *C.char
+```
+
+Internally relies on:
+```go
+// StartCPUProfile enables CPU profiling for the current process. While profiling,
+// the profile will be buffered and written to the file in folder dataDir.
+func StartCPUProfile(dataDir string) error
+```
+and
+```go
+// StopCPUProfile stops the current CPU profile, if any, and closes the file.
+func StopCPUProfile() error
+```
+
+To collect memory profiling data:
+```go
+func WriteHeapProfile(dirPath *C.char) *C.char
+```
+
+Internally relies on:
+```go
+// WriteHeapFile writes heap memory to the file.
+func WriteHeapFile(dataDir string) error
+```
