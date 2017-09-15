@@ -25,4 +25,13 @@ Just random notes to keep in mind while implementing it. Mostly, it will be abou
 Sometimes, an issue is just the first defining step for a bigger enhancement and further steps will only get defined once this issue has been resolved. This section defines which steps should be taken after this issue is resolved.
 These steps are out-of-scope for the issue being defined.
 
+To speed up new issue creation, just copy this template:
+```
+# Problem
+# Implementation
+# Acceptance Criteria
+# Notes
+# Future Steps
+```
+
 You can find an example here: https://github.com/status-im/status-go/issues/312
