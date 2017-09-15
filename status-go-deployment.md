@@ -3,8 +3,8 @@
 3) `zip -r status-go-ios.zip  Statusgo.framework`
 4) copy `-gcommit` part from `git describe`
 5) version name will be `branch-gcommit`
-6) log in here http://139.162.11.12:8081/artifactory/webapp/
-7) press deploy in `lib-release-local` dir http://139.162.11.12:8081/artifactory/webapp/#/artifacts/browse/tree/General/libs-release-local
+6) log in here http://139.162.11.12:8081/artifactory/webapp/ (in LastPass)
+7) press deploy in `libs-release-local` dir http://139.162.11.12:8081/artifactory/webapp/#/artifacts/browse/tree/General/libs-release-local
 8) upload `statusgo-android-16.aar` from `build/bin/`
 9) `Deploy as Maven Artifact`, Group Id: `status-im`, Artifact ID: `status-go`, Version: `branch-gcommit`, select `Generate default POM`
 10) press deploy
