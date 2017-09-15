@@ -2,7 +2,7 @@
 
 This template is about creating issues about features, PoCs and other enhancement and has nothing to do with creating bug reports. If you're looking for a bug report template, check here: TBD.
 
-You're free to skip any sections but `Problem` and `Acceptance Criteria` as they define a minimal skeleton for the enhancement.
+The sections with their descriptions are specified below and you're free to skip any of them but `Problem` and `Acceptance Criteria` as they define a minimal skeleton for any enhancement.
 
 ## Problem
 
