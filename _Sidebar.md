@@ -6,7 +6,8 @@
 **Getting started**
 * [[Building|Building]]
 * [[Requirements]]
-* [[Basic usage]]
+* [[CLI command: statusd]]
+* [[Configuration]]
 
 **Developers**
 * [[Contributing]]
