@@ -7,6 +7,7 @@
 * [[Building|Building]]
 * [[Requirements]]
 * [[CLI command: statusd]]
+* [[Configuration]]
 
 **Developers**
 * [[Contributing]]
