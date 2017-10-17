@@ -1,3 +1,1 @@
-Welcome to the status-go wiki!
-
-**Please use the sidebar on the right to navigate through this WIKI.**
+See https://www.notion.so/status/status-go-4fbe361e8e75484abeadadc80dd4dcdc for documentation, we're experimenting with it.
