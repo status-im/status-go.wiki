@@ -1,1 +1,1 @@
-See https://www.notion.so/status/status-go-4fbe361e8e75484abeadadc80dd4dcdc for documentation, we're experimenting with it.
+See https://www.notion.so/status for documentation, we're experimenting with it.
