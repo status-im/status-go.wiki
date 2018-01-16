@@ -1,4 +1,4 @@
-Proof by construction.
+CHT/BloomTries values are used for faster synchronization in LES (Light Ethereum Service), but at the present moment we have to regenerate the values manually from time to time.
 
 ## Generate CHT/BloomTrie:
 1. Clone https://github.com/ethereum/go-ethereum
