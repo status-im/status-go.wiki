@@ -3,7 +3,7 @@ CHT/BloomTries values are used for faster synchronization in LES (Light Ethereum
 ## Generate CHT/BloomTrie:
 1. Clone https://github.com/ethereum/go-ethereum
 2. Run `make`
-3. Run full node: `build/bin/geth --testnet --syncmode "full" --lightserv 90 --cache 512`
+3. Run full node: `build/bin/geth --testnet --syncmode "full" --cache 512`
 4. Wait until it synchronizes (if unsure, check the latest block number with http://ropsten.etherscan.io for example)
 5. Find two log lines starting with **"Storing CHT"** and **"Storing BloomTrie"**.
 Example output:
