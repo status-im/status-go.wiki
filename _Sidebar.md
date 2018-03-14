@@ -23,5 +23,4 @@
 
 **Internal**
 * [[Deployment|Deployment]] 
-* [[Rebase go-ethereum|rebase-go-ethereum]]
 * [[Updating CHT|Updating-CHT]]
