@@ -1,1 +1,1 @@
-See https://www.notion.so/status for documentation, we're experimenting with it.
+See https://wiki.status.im/Status-Go for documentation.
