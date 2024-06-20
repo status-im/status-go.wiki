@@ -1,1 +1,1 @@
-See https://wiki.status.im/Status-Go for documentation.
+See https://status.app/help for documentation.
